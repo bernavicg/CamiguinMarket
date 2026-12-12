@@ -1,1 +1,3 @@
-PLACEHOLDER
+package com.camiguinmarket.app.state
+
+class MarketViewModelPlaceholder
