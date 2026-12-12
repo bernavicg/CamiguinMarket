@@ -118,4 +118,92 @@ class MarketViewModel : ViewModel() {
         val existing = if (found == null) {
             val t = Thread(
                 id = "msg-" + System.currentTimeMillis(),
-                partner = partsÖX§zÍ·óg!j»ºÔázÚ(•©ky§r­©Ó¢·švØ^š·švÚ(–‹­¦ëbu¨x›êg†p~'¥vË]¢ëh}û·®uĞ€€Ñ½Ñ…°€ôÍÕ‰Ñ½Ñ…°€¬‘•±¥Ù•Éå•”°(€€€€€€€€€€€µ½‘”€ôµ½‘•1…‰•°°(€€€€€€€€€€€ÍÑ…ÑÕÌ€ô€‰I•Í•ÉÙ•ˆ°(€€€€€€€€¤¤(€€€€€€€…ÉĞ¹±•…È ¤(€€€ô((€€€™Õ¸Á½ÍÑ1¥ÍÑ¥¹œ (€€€€€€€Ñ¥Ñ±”èMÑÉ¥¹œ°…Ñ•½ÉäèMÑÉ¥¹œ°ÁÉ¥”è%¹Ğ°µÕ¹¥¥Á…±¥ÑäèMÑÉ¥¹œ°‰…É…¹…äèMÑÉ¥¹œ°(€€€€€€€Í•±±•ÈèMÑÉ¥¹œ°Õ¹¥ĞèMÑÉ¥¹œ°¥ÍA•É¥Í¡…‰±”è	½½±•…¸°•áÁ¥É•ÍĞèMÑÉ¥¹œü°Á¡½Ñ½AÉ•Í•ĞèMÑÉ¥¹œ°‘•ÍÉ¥ÁÑ¥½¸èMÑÉ¥¹œ°(€€€€¤èMÑÉ¥¹œüì(€€€€€€€¥˜€¡Ñ¥Ñ±”¹¥Í	±…¹¬ ¤ñğ‰…É…¹…ä¹¥Í	±…¹¬ ¤ñğÍ•±±•È¹¥Í	±…¹¬ ¤ñğ‘•ÍÉ¥ÁÑ¥½¸¹¥Í	±…¹¬ ¤ñğÁÉ¥”€ğô€À¤ì(€€€€€€€€€€€É•ÑÕÉ¸€‰A±•…Í”™¥±°½ÕĞ…±°É•ÅÕ¥É•™¥•±‘Ìİ¥Ñ „Ù…±¥A!@ÁÉ¥”¸ˆ(€€€€€€€ô(€€€€€€€Ù…È•áÁ¥É•Í%Í¼èMÑÉ¥¹œü€ô¹Õ±°(€€€€€€€¥˜€¡¥ÍA•É¥Í¡…‰±”¤ì(€€€€€€€€€€€¥˜€¡•áÁ¥É•ÍĞ¹¥Í9Õ±±=É	±…¹¬ ¤¤É•ÑÕÉ¸€‰A±•…Í”Í•±•Ğ„‰•ÍĞµ‰•™½É”€¼•áÁ¥É…Ñ¥½¸Ñ¥µ•ÍÑ…µÀ™½ÈÁ•É¥Í¡…‰±”¥Ñ•µÌ¸ˆ(€€€€€€€€€€€•áÁ¥É•Í%Í¼€ô•áÁ¥É•ÍĞ(€€€€€€€ô(€€€€€€€Ù…°¹•İ1¥ÍÑ¥¹œ€ô1¥ÍÑ¥¹œ (€€€€€€€€€€€¥€ô€‰±ÍĞ´ˆ€¬MåÍÑ•´¹ÕÉÉ•¹ÑQ¥µ•5¥±±¥Ì ¤°(€€€€€€€€€€€Ñ¥Ñ±”€ôÑ¥Ñ±”°(€€€€€€€€€€€…Ñ•½Éä€ô…Ñ•½Éä°(€€€€€€€€€€€ÁÉ¥”€ôÁÉ¥”°(€€€€€€€€€€€Õ¹¥Ğ€ôÕ¹¥Ğ¹¥™	±…¹¬ì€‰Á•È¥Ñ•´ˆô°(€€€€€€€€€€€µÕ¹¥¥Á…±¥Ñä€ôµÕ¹¥¥Á…±¥Ñä°(€€€€€€€€€€€‰…É…¹…ä€ô‰…É…¹…ä°(€€€€€€€€€€€Í•±±•È€ôÍ•±±•È°(€€€€€€€€€€€¥Í=İ¹MÑ½É”€ôÑÉÕ”°(€€€€€€€€€€€¥ÍA•É¥Í¡…‰±”€ô¥ÍA•É¥Í¡…‰±”°(€€€€€€€€€€€•áÁ¥É•ÍĞ€ô•áÁ¥É•Í%Í¼°(€€€€€€€€€€€Á¡½Ñ½AÉ•Í•Ğ€ôÁ¡½Ñ½AÉ•Í•Ğ°(€€€€€€€€€€€‘•ÍÉ¥ÁÑ¥½¸€ô‘•ÍÉ¥ÁÑ¥½¸°(€€€€€€€€¤(€€€€€€€±¥ÍÑ¥¹Ì¹…‘ À°¹•İ1¥ÍÑ¥¹œ¤(€€€€€€€É•ÑÕÉ¸¹Õ±°(€€€ô((€€€™Õ¸™É•Í¡¹•ÍÍ%¹™¼¡¥Ñ•´è1¥ÍÑ¥¹œ¤èQÉ¥Á±”ñMÑÉ¥¹œ°MÑÉ¥¹œ°MÑÉ¥¹œøüì(€€€€€€€¥˜€ …¥Ñ•´¹¥ÍA•É¥Í¡…‰±”ñğ¥Ñ•´¹•áÁ¥É•ÍĞ€ôô¹Õ±°¤É•ÑÕÉ¸¹Õ±°(€€€€€€€Ù…°•áÁ¥Éä€ôÉÕ¹…Ñ¡¥¹œì%¹ÍÑ…¹Ğ¹Á…ÉÍ”¡¥Ñ•´¹•áÁ¥É•ÍĞ¤¹Ñ½Á½¡5¥±±¤ ¤ô¹•Ñ=É9Õ±° ¤€üèÉ•ÑÕÉ¸¹Õ±°(€€€€€€€Ù…°‘¥™™5Ì€ô•áÁ¥Éä€´MåÍÑ•´¹ÕÉÉ•¹ÑQ¥µ•5¥±±¥Ì ¤(€€€€€€€Ù…°‘¥™™!½ÕÉÌ€ô‘¥™™5Ì€¼€ ÄÀÀÀ¸À€¨€ØÀ€¨€ØÀ¤(€€€€€€€É•ÑÕÉ¸İ¡•¸ì(€€€€€€€€€€€‘¥™™5Ì€ğô€À€´øQÉ¥Á±” ‰•áÁ¥É•ˆ°€‰	•ÍĞµ‰•™½É”Á…ÍÍ•ˆ°€‰É½Í”ˆ¤(€€€€€€€€€€€‘¥™™!½ÕÉÌ€ğô€ÄÈ€´øì(€€€€€€€€€€€€€€€Ù…°¡ÉÌ€ôµ…á=˜ Ä°­½Ñ±¥¸¹µ…Ñ ¹•¥°¡‘¥™™!½ÕÉÌ¤¹Ñ½%¹Ğ ¤¤(€€€€€€€€€€€€€€€QÉ¥Á±” ‰ÕÉ•¹Ğˆ°€‰É•Í qÔÈÀÈÈ€‘í¡ÉÍõ ±•™Ğˆ°€‰…µ‰•Èˆ¤(€€€€€€€€€€€ô(€€€€€€€€€€€‘¥™™!½ÕÉÌ€ğô€Ğà€´øì(€€€€€€€€€€€€€€€Ù…°¡ÉÌ€ô­½Ñ±¥¸¹µ…Ñ ¹É½Õ¹¡‘¥™™!½ÕÉÌ¤¹Ñ½%¹Ğ ¤(€€€€€€€€€€€€€€€QÉ¥Á±” ‰™É•Í ˆ°€‰É•Í qÔÈÀÈÈø‘í¡ÉÍõ ±•™Ğˆ°€‰•µ•É…±ˆ¤(€€€€€€€€€€€ô(€€€€€€€€€€€•±Í”€´øì(€€€€€€€€€€€€€€€Ù…°‘…åÌ€ô­½Ñ±¥¸¹µ…Ñ ¹É½Õ¹¡‘¥™™!½ÕÉÌ€¼€ÈĞ¤¹Ñ½%¹Ğ ¤(€€€€€€€€€€€€€€€QÉ¥Á±” ‰½½ˆ°€‰É•Í qÔÈÀÈÈ€‘í‘…åÍõ±•™Ğˆ°€‰±…½½¸ˆ¤(€€€€€€€€€€€ô(€€€€€€€ô(€€€ô)ô(
+                partner = parter
+                town = townText,
+                subject = subjectText,
+                messages = mutableStateListOf<ChatMessage>(),
+            )
+            threads.add(0, t)
+            t
+        } else found!
+        activeThreadId = existing.id
+        return existing
+    }
+
+    fun addMessage(threadId: String, text: String, fromMe: Boolean) {
+        threads.find { it.id == threadId }?:.messages.add(ChatMessage(sender = if (fromMe) "me" else "other", text = text, time = "Now",  isMine = fromMe))
+        viewModelScope.launch {
+            delay(1000)
+            threads.find { it.id == threadId }?:.messages.add(ChatMessage(sender = "other", text = "Got it, thanks!", time = "Now",  isMine = false))
+        }
+    }
+
+    fun placeOrder(cartItems: List<CartEntry>, deliveryFee: Int, modeLabel: String) {
+        val subtotal = cartItems.sumOf { ce ->
+            listings.find { it.id == ce.listingId }.let { it.price * ce.quantity } ?: 0
+        }
+        val newOrder = Order(
+            id = "ord-" + System.currentTimeMillis(),
+            items = cartItems.map { ce -> listings.find { it.id == ce.listingId }!.id + "x ce.quantity" }.joinToString(", "),
+            total = subtotal + deliveryFee,
+            mode = modeLabel,
+            status = "Reserved",
+            timestamp = "Now",
+        )
+        orders.add(0, newOrder)
+        cart.clear()
+    }
+
+    fun postListing(
+        title: String, category: String, price: Int, municipality: String, barangay: String,
+        seller: String, unit: String, isPerishable: Boolean, expiresAt: String?, photoPreset: String, description: String,
+    ): String? {
+        if (title.isBlank() || barangay.isBlank() || seller.isBlank() || description.isBlank() || price <= 0) {
+            return "Please fill out all required fields with a valid PHP price."
+        }
+        var expiresIso: String? = null
+        if (isPerishable) {
+            if (expiresAt.isNullOrBlank()) return "Please select a best-before / expiration timestamp for perishable items."
+            expiresIso: expiresAt
+        }
+        val newListing = Listing( 
+            id = "lst-" + System.currentTimeMillis(),
+            title = title,
+            category = category,
+            price = price,
+            unit = unit.ifBlank { "per item" },
+            municipality = municipality,
+            barangay = barangay,
+            seller = seller,
+            isOwnStore = true,
+            isPerishable = isPerishable,
+            expiresAt = expiresIso,
+            photoPreset = photoPreset,
+            description = description,
+           )
+        listings.add(0, newListing)
+        return null
+    }
+
+    fun freshnessInfo(item: Listing): Triple<String, String, String>? {
+        if (!item.isPerishable || item.expiresAt == null) return null
+        val expiry = runCatching { Instant.parse(item.expiresAt).toEpochMilli() }.getOrNull() ?: return null
+        val diffMs = expiry - System.currentTimeMillis()
+        val diffHours = diffMs / (1000.0 * 60 * 60)
+        return when {
+            diffMs <= 0 -> Triple("expired", "Best-before passed", "rose")
+            diffHours <= 12 -> {
+                val hrs = maxOf(1, kotlin.math.ceil(diffHours).toInt())
+                Triple("urgent", "Fresh \u2022 ${hrs}h left", "amber")
+            }
+            diffHours <= 48 -> {
+                val hrs = kotlin.math.round(diffHours).toInt()
+                Triple("fresh", "Fresh \u2022 ~${hrs}h left", "emerald")
+            }
+            else -> {
+                val days = kotlin.math.round(diffHours / 24).toInt()
+                Triple("good", "Fresh \u2022 ${days}d left", "lagoon")
+            }
+        }
+    }
+}
