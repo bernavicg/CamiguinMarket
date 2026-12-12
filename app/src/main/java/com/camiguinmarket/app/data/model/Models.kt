@@ -11,7 +11,7 @@ data class Listing(
     val seller: String,
     val isOwnStore: Boolean,
     val isPerishable: Boolean,
-    val expiresAt: String?,
+    val expiresAt: String?, // ISO string or null
     val photoPreset: String,
     val description: String,
 )
@@ -31,15 +31,15 @@ data class Order(
 )
 
 data class Profile(
-    var fullName: String,
-    var storeName: String,
-    var town: String,
-    var barangay: String,
-    var bio: String,
+    val fullName: String,
+    val storeName: String,
+    val town: String,
+    val barangay: String,
+    val bio: String,
 )
 
 data class ChatMessage(
-    val sender: String,
+    val sender: String, // "me" or "them"
     val text: String,
     val time: String,
 )
