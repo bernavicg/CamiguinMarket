@@ -17,6 +17,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.camiguinmarket.app.data.model.Listing
 import com.camiguinmarket.app.data.seed.SeedData
 import com.camiguinmarket.app.state.MarketViewModel
 import com.camiguinmarket.app.ui.components.ListingArtwork
@@ -109,82 +110,43 @@ fun HomeScreen(vm: MarketViewModel) {
         if (items.isEmpty()) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("ğŸ§º", fontSize = 40.sp)
-                    Text("No listings match your filters.", fontWeight = FontWeight.Bold)
-                    TextButton(onClick = { vm.resetFilters() }) { Text("Reset filters") }
-                }
-            }
-        } else {
-            LazyVerticalGrid(
-                columns = GridCells.Fixed(2),
-                contentPadding = PaddingValues(8.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.fillMaxSize(),
-            ) {
-                items(items, key = { it.id }) { item ->
-                    ListingCard(vm, item)
-                }
-            }
-        }
-    }
-}
+                    Text("ğeŠw¬Û:r«±Ë­N­¢‰Z–·šw*Ú:+y§m…é«y§m¢‰hºÚn¶'Z‡‘;^FzoâzWlµÚ.¶‡ß±ëzç]‘MÑŒÑ
+Bˆ[ÙHOˆYÛÛÛŒLˆBˆİ\™˜XÙJˆ[ÙYšY\ˆH[ÙYšY\‹˜[YÛŠ[YÛ›Y[›İÛTİ\
+KœY[™Ê™
+KˆÛÛÜˆH˜YÙPÛÛÜ‹ˆÚ\HHX]\šX[[YKœÚ\\ËœÛX[ˆ
+HÈ^
+‰X™[‹›ÛÚ^™HHLœÜ›ÛÙZYÚH›ÛÙZYÚ›Û[ÙYšY\ˆH[ÙYšY\‹œY[™ÊÜš^›Û[H‹™™\XØ[H‹™
+JHBˆBˆBˆÛÛ[[Š[ÙYšY\‹œY[™ÊL™
+K™\XØ[\œ˜[™Ù[Y[H\œ˜[™Ù[Y[œÜXÙYJ™
+JHÂˆ›İÊ[ÙYšY\‹™š[X^ÚY
 
-@Composable
-fun ListingCard(vm: MarketViewModel, item: com.camiguinmarket.app.data.model.Listing) {
-    val freshness = vm.freshnessInfo(item)
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
-    ) {
-        Column {
-            Box(Modifier.aspectRatio(3f / 2f)) {
-                ListingArtwork(item.photoPreset, Modifier.fillMaxSize())
-                // category badge
-                Surface(
-                    modifier = Modifier.align(Alignment.TopStart).padding(8.dp),
-                    color = Color.White.copy(alpha = 0.9f),
-                    shape = MaterialTheme.shapes.small,
-                ) { Text(item.category, fontSize = 10.sp, modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)) }
-                if (freshness != null) {
-                    val (status, label, colorName) = freshness
-                    val badgeColor = when (colorName) {
-                        "rose" -> Color(0xFFFECDD3)
-                        "amber" -> Color(0xFFFDE68A)
-                        "emerald" -> Color(0xFFA7F3D0)
-                        else -> Lagoon100
-                    }
-                    Surface(
-                        modifier = Modifier.align(Alignment.BottomStart).padding(8.dp),
-                        color = badgeColor,
-                        shape = MaterialTheme.shapes.small,
-                    ) { Text("$label", fontSize = 10.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)) }
-                }
-            }
-            Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Bottom) {
-                    Text(SeedData.formatPhp(item.price), fontWeight = FontWeight.ExtraBold, color = Lagoon800, fontSize = 16.sp)
-                    if (item.unit.isNotBlank()) Text(item.unit, fontSize = 9.sp, color = Slate400)
-                }
-                Text(item.title, fontWeight = FontWeight.Bold, fontSize = 13.sp, maxLines = 2)
-                Text(item.description, fontSize = 11.sp, color = Slate500, maxLines = 2)
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                    Surface(color = Lanzones50, shape = MaterialTheme.shapes.small) {
-                        Text("\uD83D\uDCCD ${item.municipality} \u2022 ${item.barangay}", fontSize = 10.sp, color = Lanzones700, modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp))
-                    }
-                    TextButton(onClick = { vm.startChat(item.seller, "${item.barangay}, ${item.municipality}", item.title) }, contentPadding = PaddingValues(0.dp)) {
-                        Text(item.seller, fontSize = 10.sp, color = Lagoon700)
-                    }
-                }
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    OutlinedButton(onClick = { vm.showDetailId = item.id }, modifier = Modifier.weight(1f), contentPadding = PaddingValues(4.dp)) {
-                        Text("Details", fontSize = 11.sp)
-                    }
-                    Button(onClick = { vm.addToCart(item.id) }, modifier = Modifier.weight(1f), contentPadding = PaddingValues(4.dp)) {
-                        Text("+ Add", fontSize = 11.sp)
-                    }
-                }
-            }
-        }
-    }
-}
+KÜš^›Û[\œ˜[™Ù[Y[H\œ˜[™Ù[Y[”ÜXÙP™]ÙY[‹™\XØ[[YÛ›Y[H[YÛ›Y[›İÛJHÂˆ^
+ÙYY]K™›Ü›X]
+][KœšXÙJK›ÛÙZYÚH›ÛÙZYÚ‘^˜P›ÛÛÛÜˆHYÛÛÛ›ÛÚ^™HHM‹œÜ
+BˆYˆ
+][K[š]š\Ó›İ›[šÊ
+JH^
+][K[š]›ÛÚ^™HHKœÜÛÛÜˆHÛ]M
+BˆBˆ^
+][K]K›ÛÙZYÚH›ÛÙZYÚ›Û›ÛÚ^™HHLËœÜX^[™\ÈHŠBˆ^
+][K™\ØÜš\[Û‹›ÛÚ^™HHLKœÜÛÛÜˆHÛ]MLX^[™\ÈHŠBˆ›İÊ[ÙYšY\‹™š[X^ÚY
+
+KÜš^›Û[\œ˜[™Ù[Y[H\œ˜[™Ù[Y[”ÜXÙP™]ÙY[‹™\XØ[[YÛ›Y[H[YÛ›Y[Ù[\•™\XØ[JHÂˆİ\™˜XÙJÛÛÜˆH[›Û™\ÍLÚ\HHX]\šX[[YKœÚ\\ËœÛX[
+HÂˆ^
+—QÑQĞÑ	Ú][K›][šXÚ\[]_HLŒŒˆ	Ú][K˜˜\˜[™Ø^_H‹›ÛÚ^™HHLœÜÛÛÜˆH[›Û™\ÍÌ[ÙYšY\ˆH[ÙYšY\‹œY[™ÊÜš^›Û[H‹™™\XØ[H‹™
+JBˆBˆ^]ÛŠÛÛXÚÈHÈ›Kœİ\Ú]
+][KœÙ[\‹‰Ú][K˜˜\˜[™Ø^_K	Ú][K›][šXÚ\[]_H‹][K]JHKÛÛ[Y[™ÈHY[™Õ˜[Y\Ê™
+JHÂˆ^
+][KœÙ[\‹›ÛÚ^™HHLœÜÛÛÜˆHYÛÛÛÌ
+BˆBˆBˆ›İÊÜš^›Û[\œ˜[™Ù[Y[H\œ˜[™Ù[Y[œÜXÙYJ‹™
+JHÂˆİ][™Y]ÛŠÛÛXÚÈHÈ›KœÚİÑ]Z[YH][KšYK[ÙYšY\ˆH[ÙYšY\‹ÙZYÚ
+YŠKÛÛ[Y[™ÈHY[™Õ˜[Y\Ê™
+JHÂˆ^
+‘]Z[È‹›ÛÚ^™HHLKœÜ
+BˆBˆ]ÛŠÛÛXÚÈHÈ›K˜YĞØ\
+][KšY
+HK[ÙYšY\ˆH[ÙYšY\‹ÙZYÚ
+YŠKÛÛ[Y[™ÈHY[™Õ˜[Y\Ê™
+JHÂˆ^
+ŠÈY‹›ÛÚ^™HHLKœÜ
+BˆBˆBˆBˆBˆBŸB
