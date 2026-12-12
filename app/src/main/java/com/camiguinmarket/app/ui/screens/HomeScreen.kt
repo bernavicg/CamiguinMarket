@@ -110,4 +110,82 @@ fun HomeScreen(vm: MarketViewModel) {
         if (items.isEmpty()) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("ð
+                    Text("ðŸ§º", fontSize = 40.sp)
+                    Text("No listings match your filters.", fontWeight = FontWeight.Bold)
+                    TextButton(onClick = { vm.resetFilters() }) { Text("Reset filters") }
+                }
+            }
+        } else {
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(2),
+                contentPadding = PaddingValues(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.fillMaxSize(),
+            ) {
+                items(items, key = { it.id }) { item ->
+                    ListingCard(vm, item)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun ListingCard(vm: MarketViewModel, item: Listing) {
+    val freshness = vm.freshnessInfo(item)
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+    ) {
+        Column {
+            Box(Modifier.aspectRatio(3f / 2f)) {
+                ListingArtwork(item.photoPreset, Modifier.fillMaxSize())
+                // category badge
+                Surface(
+                    modifier = Modifier.align(Alignment.TopStart).padding(8.dp),
+                    color = Color.White.copy(alpha = 0.9f),
+                    shape = MaterialTheme.shapes.small,
+                ) { Text(item.category, fontSize = 10.sp, modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)) }
+                if (freshness != null) {
+                    val (status, label, colorName) = freshness
+                    val badgeColor = when (colorName) {
+                        "rose" -> Color(0xFFFECDD3)
+                        "amber" -> Color(0xFFFDE68A)
+                        "emerald" -> Color(0xFFA7F3D0)
+                        else -> Lagoon100
+                    }
+                    Surface(
+                        modifier = Modifier.align(Alignment.BottomStart).padding(8.dp),
+                        color = badgeColor,
+                        shape = MaterialTheme.shapes.small,
+                    ) { Text("$label", fontSize = 10.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)) }
+                }
+            }
+            Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Bottom) {
+                    Text(SeedData.formatPhp(item.price), fontWeight = FontWeight.ExtraBold, color = Lagoon800, fontSize = 16.sp)
+                    if (item.unit.isNotBlank()) Text(item.unit, fontSize = 9.sp, color = Slate400)
+                }
+                Text(item.title, fontWeight = FontWeight.Bold, fontSize = 13.sp, maxLines = 2)
+                Text(item.description, fontSize = 11.sp, color = Slate500, maxLines = 2)
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                    Surface(color = Lanzones50, shape = MaterialTheme.shapes.small) {
+                        Text("\uD83D\uDCCD ${item.municipality} \u2022 ${item.barangay}", fontSize = 10.sp, color = Lanzones700, modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp))
+                    }
+                    TextButton(onClick = { vm.startChat(item.seller, "${item.barangay}, ${item.municipality}", item.title) }, contentPadding = PaddingValues(0.dp)) {
+                        Text(item.seller, fontSize = 10.sp, color = Lagoon700)
+                    }
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    OutlinedButton(onClick = { vm.showDetailId = item.id }, modifier = Modifier.weight(1f), contentPadding = PaddingValues(4.dp)) {
+                        Text("Details", fontSize = 11.sp)
+                    }
+                    Button(onClick = { vm.addToCart(item.id) }, modifier = Modifier.weight(1f), contentPadding = PaddingValues(4.dp)) {
+                        Text("+ Add", fontSize = 11.sp)
+                    }
+                }
+            }
+        }
+    }
+}

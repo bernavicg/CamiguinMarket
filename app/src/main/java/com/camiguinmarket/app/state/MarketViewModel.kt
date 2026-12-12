@@ -118,39 +118,58 @@ class MarketViewModel : ViewModel() {
         val existing = if (found == null) {
             val t = Thread(
                 id = "msg-" + System.currentTimeMillis(),
-                partner = parter
-                town = townText,
-                subject = subjectText,
-                messages = mutableStateListOf<ChatMessage>(),
+                partner = partnerName,
+                town = townText.ifBlank { "Camiguin" },
+                subject = subjectText.ifBlank { "Marketplace Inquiry" },
+                unread = false,
+                messages = mutableListOf(
+                    ChatMessage("them", "Hi! Salamat sa pag-message regarding ${subjectText.ifBlank { "our listing" }}.", "Now")
+                ),
             )
             threads.add(0, t)
             t
-        } else found!
+        } else {
+            found.unread = false
+            found
+        }
         activeThreadId = existing.id
-        return existing
+        showMessagesModal = true
     }
 
-    fun addMessage(threadId: String, text: String, fromMe: Boolean) {
-        threads.find { it.id == threadId }?:.messages.add(ChatMessage(sender = if (fromMe) "me" else "other", text = text, time = "Now",  isMine = fromMe))
+    fun selectThread(id: String) {
+        activeThreadId = id
+        threads.find { it.id == id }?.unread = false
+    }
+
+    fun sendMessage(text: String) {
+        val active = threads.find { it.id == activeThreadId } ?: threads.firstOrNull() ?: return
+        active.messages.add(ChatMessage("me", text, "Just now"))
+        // simulated reply
         viewModelScope.launch {
-            delay(1000)
-            threads.find { it.id == threadId }?:.messages.add(ChatMessage(sender = "other", text = "Got it, thanks!", time = "Now",  isMine = false))
+            delay(650)
+            if (showMessagesModal) {
+                active.messages.add(ChatMessage("them", "Got it! Noted nato diri sa Camiguin Market.", "Just now"))
+            } else {
+                active.unread = true
+            }
         }
     }
 
-    fun placeOrder(cartItems: List<CartEntry>, deliveryFee: Int, modeLabel: String) {
-        val subtotal = cartItems.sumOf { ce ->
-            listings.find { it.id == ce.listingId }.let { it.price * ce.quantity } ?: 0
-        }
-        val newOrder = Order(
-            id = "ord-" + System.currentTimeMillis(),
-            items = cartItems.map { ce -> listings.find { it.id == ce.listingId }!.id + "x ce.quantity" }.joinToString(", "),
+    fun recordOrder(modeLabel: String) {
+        val summaryParts = cart.map { e ->
+            val item = listings.find { it.id == e.listingId }
+            item?.let { "${it.title} \u00D7 ${e.quantity}" } ?: ""
+        }.filter { it.isNotBlank() }
+        val subtotal = cartSubtotal()
+        val deliveryFee = if (modeLabel.lowercase().contains("tricycle")) 40 else 0
+        orders.add(0, Order(
+            id = "ORD-" + (1000 + (Math.random() * 9000).toInt()),
+            date = "Just now",
+            itemsSummary = summaryParts.joinToString(", "),
             total = subtotal + deliveryFee,
             mode = modeLabel,
             status = "Reserved",
-            timestamp = "Now",
-        )
-        orders.add(0, newOrder)
+        ))
         cart.clear()
     }
 
@@ -164,9 +183,9 @@ class MarketViewModel : ViewModel() {
         var expiresIso: String? = null
         if (isPerishable) {
             if (expiresAt.isNullOrBlank()) return "Please select a best-before / expiration timestamp for perishable items."
-            expiresIso: expiresAt
+            expiresIso = expiresAt
         }
-        val newListing = Listing( 
+        val newListing = Listing(
             id = "lst-" + System.currentTimeMillis(),
             title = title,
             category = category,
@@ -180,7 +199,7 @@ class MarketViewModel : ViewModel() {
             expiresAt = expiresIso,
             photoPreset = photoPreset,
             description = description,
-           )
+        )
         listings.add(0, newListing)
         return null
     }
