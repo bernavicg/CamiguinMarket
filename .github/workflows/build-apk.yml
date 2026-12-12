@@ -31,7 +31,8 @@ jobs:
           gradle-version: '8.7'
 
       - name: Build debug APK
-        run: gradle :app:assembleDebug --no-daemon
+        run: |
+          gradle :app:assembleDebug --no-daemon --stacktrace > build.log 2>&1 || (echo "===== BUILD FAILED; last 120 lines ====="; tail -120 build.log; exit 1)
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
